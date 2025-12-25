@@ -1,0 +1,133 @@
+:root {
+  --size-mult: 1;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url("images/background.jpg") center / cover no-repeat;
+    margin: 0;
+}
+
+.sphere-container {
+    perspective: 800px;
+    animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-15px); }
+}
+
+.sphere {
+    position: relative;
+    width: calc(500px * var(--size-mult));
+    height: calc(500px* var(--size-mult));
+    border-radius: 50%;
+    background: url("images/sadie.jpg") center / cover no-repeat;
+    overflow: hidden;
+    box-shadow:
+        inset -20px -20px 40px rgba(0,0,0,.35),
+        inset 10px 10px 20px rgba(255,255,255,.15),
+        0 18px 30px rgba(0,0,0,.35);
+
+    transform-style: preserve-3d;
+}
+
+.sphere::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 70% 30%,
+        rgba(255,255,255,.9),
+        rgba(255,255,255,0) 50%
+    );
+    pointer-events: none;
+}
+
+.sphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 70% 70%,
+        rgba(0,0,0,.6),
+        rgba(0,0,0,0) 60%
+    );
+    pointer-events: none;
+}
+.ring {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(30px* var(--size-mult));
+    height: calc(60px* var(--size-mult));
+    border: 5px solid #f99d24;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.string {
+    position: absolute;
+    top: calc(-180px * var(--size-mult));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(8px * var(--size-mult));
+    height: calc(200px * var(--size-mult));
+    background: linear-gradient(
+        145deg,
+        #f9c74f, 
+        #f99d24, 
+        #c87b1c   
+    );
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.2),
+                inset 2px 2px 4px rgba(255,255,255,0.3);
+}
+
+
+
+.button {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(80px * var(--size-mult));
+    height: calc(35px * var(--size-mult));
+    border-radius: 4px;
+    z-index: 1;
+    background: linear-gradient(
+        145deg,
+        #f9c74f, 
+        #f99d24, 
+        #c87b1c   
+    );
+
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.2),
+                inset 2px 2px 4px rgba(255,255,255,0.3);
+}
+
+.sphere p {
+    font-family: 'Corinthia', cursive;
+    font-size: calc(100px * var(--size-mult));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 0 8px #fff, 0 0 16px #f9c74f, 0 0 24px #f99d24;
+    pointer-events: none;
+    margin: 0;
+    z-index: 1;
+}
+
+@media screen and (max-width: 600px) {
+    :root {--size-mult: 0.5;}
+}
+
+
